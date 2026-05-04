@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Set Up Shoes</title>
+  <style>
+:root {
+  --primary: #4a90e2;
+  --primary-dark: #3a7bc8;
+  --secondary: #f8f9fa;
+  --dark: #343a40;
+  --light: #f8f9fa;
+  --border: #dee2e6;
+  --border-light: #e9ecef;
+  --success: #28a745;
+  --danger: #dc3545;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+  min-height: 10vh; /* Adjusted for footer stickiness */
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 100px auto 40px;
+  padding: 0 20px;
+  flex-grow: 1; /* Allows the container to grow and push footer down */
+}
+
+/* HEADER STYLES */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: var(--shadow);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.navbar {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+.header-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.header-icons a {
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.header-icons a:hover {
+  color: var(--primary);
+}
+
+.header-icons .active {
+  color: var(--primary);
+}
+
+/* CART PAGE SPECIFIC STYLES (Some unused here, but kept from original) */
+h1 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: var(--dark);
+}
+
+.cart-grid { /* This class is also used for payment-grid */
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow);
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item-details {
+  flex: 1;
+}
+
+.cart-item-details h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-control button {
+  width: 30px;
+  height: 30px;
+  background: var(--secondary);
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quantity-control input {
+  width: 40px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px;
+}
+
+.remove-btn {
+  background: transparent;
+  color: #aaa;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.remove-btn:hover {
+  color: var(--danger);
+}
+
+.cart-summary {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  align-self: flex-start;
+  position: sticky;
+  top: 120px;
+}
+
+.cart-summary h3 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.summary-row.total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* PAYMENT PAGE SPECIFIC STYLES */
+/* .payment-grid uses .cart-grid */
+
+.main-content {
+  background: white;
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+h3 {
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  color: var(--dark);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.payment-method-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.payment-method-card input[type="radio"] {
+    /* Hide default radio button */
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Style the card itself based on radio state */
+.payment-method-card input[type="radio"]:checked + img,
+.payment-method-card input[type="radio"]:checked + i {
+    /* Optional: Style the icon/image when selected */
+    /* Example: Add a subtle border or filter */
+}
+
+.payment-method-card:hover,
+.payment-method-card.selected {
+  border-color: var(--primary);
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+/* Style for the image/icon within the card */
+.payment-method-card img,
+.payment-method-card i {
+  height: 30px; /* Keep a consistent size */
+  width: auto;
+  object-fit: contain;
+  /* Add padding/margin if needed to separate from text */
+}
+
+.bank-details {
+  padding: 20px;
+  background: var(--secondary);
+  border-radius: var(--radius);
+  margin-top: 15px;
+  display: none; /* Hidden by default */
+}
+
+.bank-details p {
+  margin-bottom: 10px;
+}
+
+.bank-logos {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.bank-logos img {
+  height: 30px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+}
+
+/* PAYMENT OVERLAY */
+.payment-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  flex-direction: column;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+.success-message {
+  background: white;
+  padding: 40px;
+  border-radius: var(--radius);
+  text-align: center;
+  max-width: 400px;
+  display: none;
+}
+
+.success-message .icon {
+  font-size: 4rem;
+  color: var(--success);
+  margin-bottom: 20px;
+}
+
+.success-message h3 {
+  margin-bottom: 10px;
+  color: var(--dark);
+}
+
+/* FOOTER STYLES */
+.footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto; /* Pushes the footer to the bottom */
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .cart-grid,
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static; /* Remove sticky behavior on smaller screens */
+    margin-top: 30px; /* Add space above summary */
+  }
+
+  .header {
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .navbar {
+    order: 3;
+    width: 100%;
+    margin-top: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .container {
+    margin-top: 140px; /* Adjust for wrapped header */
+  }
+
+  .navbar {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+}
+</style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Overlay for Loading and Success feedback -->
+    <div class="payment-overlay" id="payment-overlay">
+        <div class="loading-spinner" id="loading-spinner"></div>
+        <div class="success-message" id="success-message">
+            <div class="icon"><i class="fas fa-check-circle"></i></div>
+            <h3>Success!</h3>
+            <p>Your order has been placed successfully.</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <a href="home.html" class="logo">Set<span>Up</span></a>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="men.html">Men</a>
+            <a href="women.html">Women</a>
+            <a href="kids.html">Kids</a>
+        </nav>
+        <div class="header-icons">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            <a href="home.html"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Checkout</h1>
+        <div class="cart-grid payment-grid"> <!-- Using cart-grid for layout structure -->
+            <div class="main-content">
+                 <form id="checkout-form" action="place_order.php" method="POST">
+                    <!-- Shipping Information -->
+                    <h3>1. Shipping Address</h3>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="e.g., 0912345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address (City, Sub-city, Woreda)</label>
+                        <input type="text" id="address" name="address" placeholder="e.g., Addis Ababa, Bole, 03" required>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <h3 style="margin-top: 30px;">2. Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-method-card" for="pay_telebirr">
+                             <input type="radio" id="pay_telebirr" name="payment_method" value="telebirr" checked onchange="toggleBankDetails()">
+                             <!-- CHANGED: Corrected Telebirr image path -->
+                             <img src="te.jpg" alt="Telebirr Logo">
+                             <span>Pay with Telebirr</span>
+                        </label>
+
+                        <label class="payment-method-card" for="pay_bank">
+                            <input type="radio" id="pay_bank" name="payment_method" value="bank" onchange="toggleBankDetails()">
+                            <!-- CHANGED: Replaced FontAwesome icon with image tag -->
+                            <img src="images/bank_transfer.png" alt="Bank Transfer Icon">
+                            <span>Bank Transfer</span>
+                        </label>
+                        <div id="bankDetails" class="bank-details">
+                            <p>Please transfer to one of the accounts below and upload the receipt.</p>
+                            <div class="bank-logos">
+                                <img src="https://www.cbe.com.et/wp-content/uploads/2022/08/logo.png" alt="CBE Logo">
+                                <img src="https://bankofabyssinia.com/wp-content/uploads/2023/12/BOA-LOGO-New-01.png" alt="Abyssinia Logo">
+                                <img src="https://orointbank.com/wp-content/uploads/2021/09/oib-logo.png" alt="Oromia Bank Logo">
+                            </div>
+                            <p><strong>CBE:</strong> 1000123456789</p>
+                            <p><strong>Bank of Abyssinia:
+                              <input type="number">
+                            </strong> 987654321</p>
+                            <p><strong>Oromia Int'l Bank:</strong> 1122334455</p>
+                            <p><strong>Account Name:</strong> Set Up Shoes PLC</p>
+                            <!-- You might want a file upload input here for bank transfer receipt -->
+                            <!-- <div class="form-group" style="margin-top: 20px;">
+                                <label for="receipt">Upload Payment Receipt</label>
+                                <input type="file" id="receipt" name="receipt" accept="image/*,.pdf">
+                            </div> -->
+                        </div>
+
+                        <label class="payment-method-card" for="pay_cod">
+                            <input type="radio" id="pay_cod" name="payment_method" value="cod" onchange="toggleBankDetails()">
+                            <!-- CHANGED: Replaced FontAwesome icon with image tag -->
+                            <img src="images/cash_on_delivery.png" alt="Cash on Delivery Icon">
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 30px;">Place Order</button>
+                 </form>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Your Order</h3>
+                <!-- Example items - replace with dynamic content from your cart -->
+                <div class="summary-row">
+                    <span>Classic Men Sneaker (x1)</span>
+                    <span>Birr 3,999</span>
+                </div>
+                 <div class="summary-row">
+                    <span>Elegant Women Sandal (x1)</span>
+                    <span>Birr 2,990</span>
+                </div>
+                <hr style="border: 0; border-top: 1px solid var(--border-light); margin: 15px 0;">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>Birr 6,989.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Birr 100.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total to Pay</span>
+                    <span>Birr 7,089.00</span>
+                </div>
+                 <!-- Add a note about shipping cost if applicable -->
+                 <!-- <p style="font-size: 0.9em; color: #666; margin-top: 15px;">Shipping cost is fixed for Addis Ababa deliveries.</p> -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Copyright © 2025 Set up clothes and shoes. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // SCRIPT FOR PAYMENT METHOD SELECTION
+        function toggleBankDetails() {
+            const bankDetails = document.getElementById('bankDetails');
+            const bankRadio = document.getElementById('pay_bank');
+            const cards = document.querySelectorAll('.payment-method-card');
+
+            // Remove 'selected' class from all cards first
+            cards.forEach(card => card.classList.remove('selected'));
+
+            if (bankRadio.checked) {
+                bankDetails.style.display = 'block';
+                // Add 'selected' class to the parent label of the checked radio
+                bankRadio.parentElement.classList.add('selected');
+            } else {
+                bankDetails.style.display = 'none';
+                 // Add 'selected' class to the parent label of the currently checked radio
+                document.querySelector('input[name="payment_method"]:checked').parentElement.classList.add('selected');
+            }
+        }
+        // Call initially to set the correct state on page load
+        toggleBankDetails();
+
+        // SCRIPT FOR ORDER SUBMISSION FEEDBACK
+        const checkoutForm = document.getElementById('checkout-form');
+        const overlay = document.getElementById('payment-overlay');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const successMessage = document.getElementById('success-message');
+
+        checkoutForm.addEventListener('submit', function(event) {
+            // In a real application, you would perform validation here
+            // if (!validateForm()) {
+            //     event.preventDefault();
+            //     return;
+            // }
+
+            event.preventDefault(); // Prevent default form submission for simulation
+            
+            overlay.style.display = 'flex'; // Show the overlay
+            loadingSpinner.style.display = 'block'; // Show the spinner
+            successMessage.style.display = 'none'; // Hide the success message
+
+            // Simulate a server request (e.g., sending data, processing payment)
+            // Replace this with your actual AJAX or fetch request to place_order.php
+            setTimeout(function() {
+                // Assuming the "payment" was successful after the simulation time
+                loadingSpinner.style.display = 'none'; // Hide spinner
+                successMessage.style.display = 'block'; // Show success message
+
+                // After success message is shown, wait a bit then redirect
+                setTimeout(function() {
+                    // Redirect to the home page
+                    window.location.href = 'home.html';
+                }, 3000); // Wait 3 seconds before redirecting
+
+            }, 2500); // Simulate process taking 2.5 seconds
+        });
+    </script>
+</body>
+</html>

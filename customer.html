@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Set Up Shoes</title>
+    <style>
+        /* Include your existing CSS here */
+        :root {
+          --primary: #4a90e2;
+          --primary-dark: #3a7bc8;
+          --secondary: #f8f9fa;
+          --dark: #343a40;
+          --light: #f8f9fa;
+          --border: #dee2e6;
+          --border-light: #e9ecef;
+          --success: #28a745;
+          --danger: #dc3545;
+          --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          --radius: 8px;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+          font-size: 16px;
+          scroll-behavior: smooth;
+        }
+
+        body {
+          background-color: #f5f7fa;
+          color: #333;
+          line-height: 1.6;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        a {
+          text-decoration: none;
+          color: inherit;
+        }
+
+        button {
+          cursor: pointer;
+          border: none;
+          outline: none;
+        }
+
+        .btn {
+          display: inline-block;
+          padding: 10px 20px;
+          background: var(--primary);
+          color: white;
+          border-radius: var(--radius);
+          font-weight: 600;
+          transition: all 0.3s ease;
+          text-align: center;
+        }
+
+        .btn:hover {
+          background: var(--primary-dark);
+          transform: translateY(-2px);
+          box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+          background: var(--primary);
+          color: white;
+        }
+
+        .container {
+          width: 100%;
+          max-width: 1200px;
+          margin: 100px auto 40px;
+          padding: 0 20px;
+          flex-grow: 1; /* Allows the container to grow and push footer down */
+        }
+
+        /* HEADER STYLES */
+        .header {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          background: white;
+          box-shadow: var(--shadow);
+          padding: 15px 5%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          z-index: 1000;
+        }
+
+        .logo {
+          font-size: 1.8rem;
+          font-weight: 700;
+        }
+
+        .logo span {
+          color: var(--primary);
+        }
+
+        .navbar {
+          display: flex;
+          gap: 25px;
+        }
+
+        .navbar a {
+          font-weight: 500;
+          transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+          color: var(--primary);
+        }
+
+        .header-icons {
+          display: flex;
+          gap: 15px;
+        }
+
+        .header-icons a {
+          font-size: 1.2rem;
+          transition: color 0.3s;
+        }
+
+        .header-icons a:hover {
+          color: var(--primary);
+        }
+
+        .header-icons .active {
+          color: var(--primary);
+        }
+
+        /* FOOTER STYLES */
+        .footer {
+          background: var(--dark);
+          color: white;
+          text-align: center;
+          padding: 20px;
+          margin-top: auto; /* Pushes the footer to the bottom */
+        }
+
+        /* --- CUSTOMER PAGE SPECIFIC STYLES --- */
+        h1 {
+           margin-bottom: 30px;
+           font-size: 2rem;
+           color: var(--dark);
+        }
+
+        h2 { /* For section titles */
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            color: var(--dark);
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 10px;
+        }
+
+        .customer-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-details p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .profile-details strong {
+            display: inline-block;
+            width: 120px; /* Align labels */
+            color: var(--dark);
+        }
+
+        .profile-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .profile-form input[type="text"],
+        .profile-form input[type="email"],
+        .profile-form input[type="tel"] {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+         .profile-form input[type="text"]:focus,
+         .profile-form input[type="email"]:focus,
+         .profile-form input[type="tel"]:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.25);
+        }
+
+        .orders-list {
+            margin-top: 30px;
+        }
+
+        .order-item {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+        }
+
+        .order-item h4 {
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-item p {
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .order-item .status {
+            font-weight: 600;
+            /* Status colors will need to be applied based on text content or another class */
+            /* Example static classes you could add: */
+            /* .status.Delivered { color: var(--success); } */
+            /* .status.Processing { color: orange; } */
+            /* .status.Cancelled { color: var(--danger); } */
+             color: #666; /* Default color for static version */
+        }
+
+
+        .order-item .items-list {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            font-size: 0.95rem;
+        }
+         .order-item .items-list p {
+             margin-bottom: 3px;
+             display: flex;
+             justify-content: space-between;
+         }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 120px; /* Adjust for header */
+                padding: 0 15px;
+            }
+            .profile-details strong {
+                 width: 100px; /* Adjust alignment width */
+            }
+             .order-item h4 {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+             }
+              .order-item h4 span:last-child {
+                 font-size: 0.9em;
+                 font-weight: normal;
+              }
+        }
+
+
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- This is a static HTML version. It does not handle user authentication -->
+    <!-- or display real dynamic data from a database. -->
+
+    <header class="header">
+        <!-- You can manually include your header HTML here -->
+        <a href="home.html" class="logo">Set<span>Up</span></a>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="men.html">Men</a>
+            <a href="women.html">Women</a>
+            <a href="kids.html">Kids</a>
+        </nav>
+        <div class="header-icons">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            <a href="customer.html" class="active"><i class="fas fa-user"></i></a> <!-- Link to this static page -->
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>My Account</h1>
+
+        <div class="customer-content">
+
+            <h2>Profile Information</h2>
+            <!-- Static User Details -->
+            <div class="profile-details">
+                <p><strong>Name:</strong> John Doe</p>
+                <p><strong>Email:</strong> john.doe@example.com</p>
+                <p><strong>Phone:</strong> 0911223344</p>
+                <p><strong>Address:</strong> Addis Ababa, Bole, 05, House 123</p>
+                <p><strong>Member Since:</strong> January 15, 2023</p>
+            </div>
+
+            <!-- Optional: Static Profile Edit Form (will not save data without backend) -->
+            <!--
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Edit Profile</h3>
+            <form action="#" method="POST" class="profile-form"> // Action set to # as no backend is connected
+                <div class="form-group">
+                    <label for="edit_name">Full Name</label>
+                    <input type="text" id="edit_name" name="name" value="John Doe" required>
+                </div>
+                 <div class="form-group">
+                    <label for="edit_phone">Phone Number</label>
+                    <input type="tel" id="edit_phone" name="phone" value="0911223344" required>
+                </div>
+                 <div class="form-group">
+                    <label for="edit_address">Address</label>
+                    <input type="text" id="edit_address" name="address" value="Addis Ababa, Bole, 05, House 123" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+            -->
+
+            <h2>Order History</h2>
+            <div class="orders-list">
+                <!-- Static Order Item Example 1 -->
+                <div class="order-item">
+                    <h4>
+                        Order #ORD12345
+                        <span>July 20, 2024</span>
+                    </h4>
+                    <p>Total: <strong>Birr 7,089.00</strong></p>
+                     <!-- Add class 'Delivered', 'Processing', 'Cancelled' if you want specific status colors -->
+                    <p>Status: <span class="status">Delivered</span></p>
+
+                    <div class="items-list">
+                        <p style="font-weight: 600; margin-bottom: 5px;">Items:</p>
+                        <p>
+                            <span>Classic Men Sneaker (x1)</span>
+                            <span>Birr 3,999.00</span>
+                        </p>
+                        <p>
+                            <span>Elegant Women Sandal (x1)</span>
+                            <span>Birr 2,990.00</span>
+                        </p>
+                    </div>
+
+                    <!-- Optional: Link to detailed order view (replace # with actual link) -->
+                    <!-- <p style="margin-top: 10px;"><a href="#" style="color: var(--primary);">View Details</a></p> -->
+                </div>
+
+                <!-- Static Order Item Example 2 -->
+                 <div class="order-item">
+                    <h4>
+                        Order #ORD12346
+                        <span>July 25, 2024</span>
+                    </h4>
+                    <p>Total: <strong>Birr 4,500.00</strong></p>
+                    <p>Status: <span class="status">Processing</span></p> <!-- Add 'Processing' class for style -->
+
+                    <div class="items-list">
+                        <p style="font-weight: 600; margin-bottom: 5px;">Items:</p>
+                        <p>
+                            <span>Kids Running Shoe (x1)</span>
+                            <span>Birr 4,400.00</span>
+                        </p>
+                    </div>
+                     <!-- <p style="margin-top: 10px;"><a href="#" style="color: var(--primary);">View Details</a></p> -->
+                </div>
+
+                 <!-- Add more static order items as needed for layout demonstration -->
+
+                 <!-- Static message if no orders -->
+                 <!-- <p>You have no orders yet.</p> -->
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <!-- You can manually include your footer HTML here -->
+        <p>Copyright © 2025 Set up clothes and shoes. All rights reserved.</p>
+    </footer>
+
+    <!-- No specific JavaScript needed for this static display page -->
+    <script>
+      // Add any general scripts here if needed
+    </script>
+</body>
+</html>

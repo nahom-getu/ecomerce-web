@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Set Up Shoes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Removed link to style.css as it contains unrelated admin/login styles -->
+    <style>
+        /* Basic Styles & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Consistent font */
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #f5f5f5; /* Light background */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 60px; /* Space for fixed header */
+            padding-bottom: 60px; /* Space for fixed footer */
+        }
+
+        /* Header Styles (Consistent with other pages) */
+       header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #222; /* Dark header color */
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            padding: 0 20px;
+             flex-wrap: wrap; /* Allow wrapping */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+         .logo a {
+            color: white;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #0b7dda; /* Highlight color (match cart/payment) */
+        }
+
+        /* Navigation Styles */
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-grow: 1; /* Allow nav to grow */
+            flex-wrap: wrap; /* Allow nav items to wrap */
+        }
+        nav ul li {
+            margin: 0 10px; /* Adjust margin for more links */
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+             border-radius: 4px;
+        }
+        nav ul li a:hover,
+        nav ul li a:focus {
+            background-color: #555;
+            outline: none;
+        }
+        nav ul li a.active {
+             background-color: #0b7dda; /* Active link color */
+        }
+
+         .header-icons {
+            display: flex;
+            gap: 15px;
+        }
+        .header-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+         .header-icons a:hover {
+            color: #0b7dda; /* Highlight color on hover */
+        }
+
+        /* Main Content Section */
+        main {
+            flex-grow: 1; /* Allow main content to take available space */
+            text-align: center;
+            margin-top: 0; /* Remove unnecessary margin */
+            position: relative; /* Needed for absolute positioning of children */
+        }
+
+        /* Hero Section */
+        .hero-welcome {
+            position: relative;
+            width: 100%;
+            min-height: calc(100vh - 120px); /* Full height minus header/footer */
+            background: url('./images/hero-background-placeholder.jpg') no-repeat center center/cover; /* Placeholder image */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px 20px;
+            overflow: hidden; /* Hide overflowing elements */
+        }
+
+        /* Overlay for text readability */
+        .hero-welcome::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Semi-transparent dark overlay */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; /* Position above the overlay */
+            z-index: 2;
+            max-width: 800px; /* Limit content width */
+            width: 100%;
+            animation: fadeIn 1s ease-out forwards; /* Apply animation */
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem; /* Larger headline */
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: slideInUp 1s ease-out forwards 0.5s; /* Delayed animation */
+            opacity: 0; /* Start invisible for animation */
+        }
+
+         .hero-content p {
+             font-size: 1.25rem; /* Subtitle size */
+             margin-bottom: 40px;
+             text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+             animation: slideInUp 1s ease-out forwards 0.7s; /* Delayed animation */
+             opacity: 0; /* Start invisible for animation */
+         }
+
+
+        .main-shoe-pic-hero {
+            position: absolute; /* Position image absolutely */
+            bottom: 0; /* Align to the bottom */
+            right: 5%; /* Position from the right */
+            max-height: 80%; /* Max height relative to hero */
+            width: auto; /* Maintain aspect ratio */
+            z-index: 2; /* Above overlay */
+            transform: translateX(20%) scaleX(-1); /* Flip horizontally and move slightly right */
+            animation: slideInRight 1.5s ease-out forwards 1s; /* Delayed animation */
+            opacity: 0; /* Start invisible for animation */
+        }
+
+        .button-group {
+             position: relative; /* Position above overlay */
+             z-index: 2;
+             margin-top: 20px; /* Space above buttons */
+              animation: fadeIn 1s ease-out forwards 1.2s; /* Delayed animation */
+              opacity: 0; /* Start invisible for animation */
+        }
+
+         .button-group a { /* Styled anchor tags as buttons */
+            display: inline-block; /* Make anchors behave like buttons */
+            padding: 12px 30px;
+            margin: 10px;
+            border: 2px solid transparent; /* Add border for consistency */
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none; /* Remove underline */
+            font-size: 1.1rem;
+        }
+
+        .button-group .shop-now-btn { /* Styled the shop now button */
+            background-color: #0b7dda; /* Primary color */
+            color: white;
+             border-color: #0b7dda;
+        }
+         .button-group .shop-now-btn:hover {
+             background-color: #084d8a;
+             border-color: #084d8a;
+         }
+
+
+        .button-group .more-details-btn { /* Styled the more details button */
+            background-color: transparent;
+            color: white;
+            border-color: white; /* White border for outline effect */
+        }
+         .button-group .more-details-btn:hover {
+             background-color: rgba(255,255,255,0.1);
+             color: white;
+         }
+
+
+        /* Footer Styles (Consistent with other pages) */
+        footer {
+            background-color: #222; /* Dark footer color */
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            position: fixed; /* Fixed footer */
+            bottom: 0;
+            width: 100%;
+            z-index: 999; /* Ensure footer is above content */
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+         @keyframes slideInRight {
+             to { transform: translateX(0) scaleX(-1); opacity: 1; }
+         }
+
+
+        /* Responsive Styles */
+        @media (max-width: 900px) {
+             .hero-content h1 {
+                 font-size: 3rem;
+             }
+             .hero-content p {
+                 font-size: 1.1rem;
+             }
+             .main-shoe-pic-hero {
+                 max-height: 70%; /* Adjust image size */
+                 right: 2%; /* Adjust position */
+             }
+             .button-group a {
+                 padding: 10px 20px; /* Adjust button size */
+                 font-size: 1rem;
+             }
+        }
+
+        @media (max-width: 768px) { /* Adjust breakpoint for header wrapping */
+            header {
+                flex-direction: column;
+                height: auto; /* Allow height to adjust */
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+             .logo {
+                margin-bottom: 10px;
+            }
+             nav ul {
+                width: 100%;
+                justify-content: space-around; /* Distribute links */
+                margin-bottom: 10px;
+            }
+            nav ul li {
+                margin: 0 5px; /* Further reduce margin */
+            }
+            .header-icons {
+                 margin-top: 5px;
+            }
+             body {
+                padding-top: 110px; /* Increase padding for wrapped header */
+             }
+             .hero-welcome {
+                 min-height: calc(100vh - 140px); /* Adjust hero height for larger padding */
+             }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+             .main-shoe-pic-hero {
+                 display: none; /* Hide the large shoe image on smaller screens */
+             }
+              .hero-content {
+                  animation: fadeIn 1s ease-out forwards; /* Re-apply simpler fade-in */
+              }
+             .hero-content h1, .hero-content p, .button-group {
+                 animation: none; /* Disable complex animations on small screens */
+                 opacity: 1; /* Ensure elements are visible */
+                 transform: none; /* Ensure no translation */
+             }
+        }
+
+        @media (max-width: 480px) {
+             nav ul {
+                flex-direction: column; /* Stack nav items vertically */
+                align-items: center;
+                gap: 5px;
+             }
+             nav ul li {
+                margin: 0;
+             }
+             body {
+                 padding-top: 160px; /* Adjust padding for stacked nav */
+             }
+             .hero-welcome {
+                 min-height: calc(100vh - 190px); /* Adjust hero height for larger padding */
+             }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+             .button-group {
+                 flex-direction: column; /* Stack buttons vertically */
+                 align-items: center;
+             }
+             .button-group a {
+                 width: 80%; /* Make buttons wider */
+                 max-width: 300px;
+             }
+        }
+    </style>
+</head>
+<body>
+    <!-- Standard Header Structure -->
+    <header>
+        <div class="logo"><a href="home.html">Set<span>Up</span></a></div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="men.html">Men</a></li>
+                <li><a href="women.html">Women</a></li>
+                <li><a href="kids.html">Kids</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            <a href="login.html"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Beautiful Hero Section -->
+        <section class="hero-welcome">
+            <div class="hero-content">
+                <!-- Re-using content from the old .main div -->
+                <h1>FIND THE BEST <br> QUALITY SHOES <br> HERE! </h1>
+                <p>Step into Style and Comfort. Explore our latest collections.</p> <!-- Added a subtitle -->
+
+                 <div class="button-group">
+                      <a href="home.html" class="shop-now-btn">Shop Now</a>
+                      <a href="./aboutus.html" class="more-details-btn">More Details</a>
+                 </div>
+            </div>
+             <!-- Main shoe picture, positioned absolutely within the hero -->
+             <!-- Using the original image name -->
+             <img src="./images/main_shoe_pic-removebg-preview.png" alt="Featured Shoe Image" class="main-shoe-pic-hero">
+        </section>
+
+        <!-- Additional sections (like featured products, etc.) could go here -->
+        <!-- For now, it's just the hero and footer -->
+
+    </main>
+
+    <!-- Standard Footer Structure -->
+    <footer>
+        <p>Copyright © 2025 Set up clothes and shoes. All rights reserved.</p>
+    </footer>
+</body>
+</html>

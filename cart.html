@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Set Up Shoes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+   <style>
+:root {
+  --primary: #4a90e2;
+  --primary-dark: #3a7bc8;
+  --secondary: #f8f9fa;
+  --dark: #343a40;
+  --light: #f8f9fa;
+  --border: #dee2e6;
+  --border-light: #e9ecef;
+  --success: #28a745;
+  --danger: #dc3545;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 70px; /* space for fixed header */
+  padding-bottom: 60px; /* space for fixed footer */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto 30px; /* Adjust margin top/bottom */
+  padding: 0 20px;
+  flex-grow: 1; /* Allow container to grow */
+}
+
+/* HEADER STYLES */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: var(--shadow);
+  padding: 10px 5%; /* Adjust padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  flex-wrap: wrap; /* Allow wrapping */
+  height: 60px; /* Set a fixed height for desktop */
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.logo a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.navbar {
+  display: flex;
+  gap: 25px;
+  flex-grow: 1; /* Allow nav to grow */
+  justify-content: center; /* Center nav items */
+  flex-wrap: wrap; /* Allow nav items to wrap */
+}
+
+.navbar a {
+  font-weight: 500;
+  transition: color 0.3s;
+  padding: 5px 10px; /* Add padding for click area */
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+.header-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.header-icons a {
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.header-icons a:hover,
+.header-icons a.active {
+  color: var(--primary);
+}
+
+/* CART PAGE SPECIFIC STYLES */
+h1 {
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: var(--dark);
+}
+
+.cart-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow);
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item-details {
+  flex: 1;
+}
+
+.cart-item-details h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-control button {
+  width: 30px;
+  height: 30px;
+  background: var(--secondary);
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border); /* Added border for clarity */
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.quantity-control button:hover:not(:disabled) {
+    background-color: var(--border-light);
+    border-color: var(--primary);
+}
+.quantity-control button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.quantity-control input {
+  width: 40px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px;
+}
+
+.remove-btn {
+  background: transparent;
+  color: #aaa;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+  padding: 5px; /* Add padding for click area */
+}
+
+.remove-btn:hover {
+  color: var(--danger);
+}
+
+.cart-summary {
+  background: white;
+  border-radius: var(--radius);
+  padding: 25px;
+  box-shadow: var(--shadow);
+  align-self: flex-start;
+  position: sticky;
+  top: 80px; /* Adjust sticky position based on header height */
+}
+
+.cart-summary h3 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.summary-row.total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-light);
+}
+#subtotal-value, #total-value {
+    font-weight: 700;
+}
+
+/* Footer styles */
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+  position: fixed; /* Fixed footer */
+  bottom: 0;
+  width: 100%;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .cart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-summary {
+    position: static; /* Remove sticky on smaller screens */
+  }
+
+  .header {
+    padding: 10px 15px;
+  }
+
+  .navbar {
+    order: 3; /* Push nav below logo/icons */
+    width: 100%;
+    margin-top: 10px;
+    justify-content: center;
+  }
+   body {
+    padding-top: 120px; /* Adjust padding for header */
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  .container {
+    margin-top: 20px; /* Adjust margin */
+    margin-bottom: 80px; /* Adjust margin bottom for fixed footer */
+    padding: 0 15px;
+  }
+
+  .navbar {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+   body {
+    padding-top: 140px; /* Adjust padding for header */
+  }
+}
+@media (max-width: 400px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+     body {
+      padding-top: 200px; /* Adjust padding for stacked nav */
+    }
+}
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo"><a href="home.html">Set<span>Up</span></a></div>
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="men.html">Men</a>
+            <a href="women.html">Women</a>
+            <a href="kids.html">Kids</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-icons">
+            <a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i></a>
+            <a href="login.html"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Your Shopping Cart</h1>
+        <div class="cart-grid">
+            <div class="cart-items">
+                <!-- Sample Cart Item 1 - Added data-price and max="30" -->
+                <div class="cart-item" data-price="3999">
+                    <img src="./images/men sneaker 1.png" alt="Classic Men Sneaker">
+                    <div class="cart-item-details">
+                        <h4>Classic Men Sneaker</h4>
+                        <p class="price">Birr 3,999</p>
+                        <div class="quantity-control">
+                            <button class="decrement">-</button>
+                            <input type="number" value="1" readonly class="item-quantity" max="30">
+                            <button class="increment">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-btn"><i class="fas fa-trash-alt"></i></button>
+                </div>
+
+                <!-- Sample Cart Item 2 - Added data-price and max="30" -->
+                <div class="cart-item" data-price="2990">
+                    <img src="./images/kids slippers 1.png" alt="Kids Slippers (Sample)">
+                    <div class="cart-item-details">
+                        <h4>Kids Slippers (Sample - Text should match image)</h4>
+                        <p class="price">Birr 2,990</p>
+                         <div class="quantity-control">
+                            <button class="decrement">-</button>
+                            <input type="number" value="1" readonly class="item-quantity" max="30">
+                            <button class="increment">+</button>
+                        </div>
+                    </div>
+                    <button class="remove-btn"><i class="fas fa-trash-alt"></i></button>
+                </div>
+                 <!-- Add more items here dynamically -->
+            </div>
+
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-value">Birr 0.00</span> <!-- Added ID -->
+                </div>
+                <div class="summary-row">
+                    <span>Shipping Fee</span>
+                    <span id="shipping-value">Birr 100.00</span> <!-- Added ID -->
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total-value">Birr 0.00</span> <!-- Added ID -->
+                </div>
+                <a href="payment.html"><button class="btn btn-primary" style="margin-top: 20px;">Proceed to Checkout</button></a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Copyright © 2025 Set up clothes and shoes. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const subtotalValueSpan = document.getElementById('subtotal-value');
+            const shippingValueSpan = document.getElementById('shipping-value');
+            const totalValueSpan = document.getElementById('total-value');
+
+            // Get shipping fee from the display (or hardcode if preferred)
+            const shippingFeeText = shippingValueSpan.textContent;
+            const shippingFee = parseFloat(shippingFeeText.replace('Birr ', '').replace(',', ''));
+            if (isNaN(shippingFee)) {
+                console.error("Could not parse shipping fee:", shippingFeeText);
+                // Default or handle error, maybe set shippingFee to 0
+            }
+
+            // Function to update button states (disabled/enabled) based on quantity
+            function updateButtonStates(quantityInput) {
+                const currentQuantity = parseInt(quantityInput.value);
+                const maxQuantity = parseInt(quantityInput.getAttribute('max')) || Infinity; // Use max attribute or no limit
+                const parentControl = quantityInput.closest('.quantity-control');
+                const decrementButton = parentControl.querySelector('.decrement');
+                const incrementButton = parentControl.querySelector('.increment');
+
+                decrementButton.disabled = currentQuantity <= 1;
+                incrementButton.disabled = currentQuantity >= maxQuantity;
+            }
+
+
+            // Function to update the cart total
+            function updateCartTotal() {
+                let subtotal = 0;
+                const cartItems = cartItemsContainer.querySelectorAll('.cart-item');
+
+                cartItems.forEach(item => {
+                    const price = parseFloat(item.dataset.price);
+                    const quantityInput = item.querySelector('.item-quantity');
+                    const quantity = parseInt(quantityInput.value);
+
+                    if (!isNaN(price) && !isNaN(quantity)) {
+                        subtotal += price * quantity;
+                    } else {
+                         console.error("Invalid price or quantity for item:", item);
+                    }
+                });
+
+                const total = subtotal + shippingFee;
+
+                // Update display, formatted as currency
+                // Using 'en-US' or similar if 'en-ET' isn't standard or desired
+                subtotalValueSpan.textContent = `Birr ${subtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                totalValueSpan.textContent = `Birr ${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+                 // Optionally, disable "Proceed to Checkout" if cart is empty
+                 const checkoutBtn = document.querySelector('.btn-primary');
+                 if (cartItems.length === 0) {
+                     checkoutBtn.disabled = true;
+                     checkoutBtn.style.opacity = 0.5;
+                     checkoutBtn.style.cursor = 'not-allowed';
+                 } else {
+                     checkoutBtn.disabled = false;
+                     checkoutBtn.style.opacity = 1;
+                      checkoutBtn.style.cursor = 'pointer';
+                 }
+            }
+
+            // Add event listeners for quantity buttons and remove buttons
+            cartItemsContainer.addEventListener('click', (event) => {
+                const target = event.target;
+                const quantityControl = target.closest('.quantity-control'); // Find the parent quantity control
+
+                // Handle quantity buttons
+                if (quantityControl) {
+                    const quantityInput = quantityControl.querySelector('.item-quantity');
+                    let currentQuantity = parseInt(quantityInput.value);
+                     const maxQuantity = parseInt(quantityInput.getAttribute('max')) || Infinity;
+
+                    if (target.classList.contains('decrement')) {
+                         if (!isNaN(currentQuantity) && currentQuantity > 1) {
+                            quantityInput.value = currentQuantity - 1;
+                            updateButtonStates(quantityInput); // Update button states immediately
+                            updateCartTotal();
+                        }
+                    } else if (target.classList.contains('increment')) {
+                        if (!isNaN(currentQuantity) && currentQuantity < maxQuantity) {
+                            quantityInput.value = currentQuantity + 1;
+                            updateButtonStates(quantityInput); // Update button states immediately
+                            updateCartTotal();
+                        }
+                    }
+                }
+
+
+                // Handle item removal
+                if (target.closest('.remove-btn')) { // Use closest to handle clicks on icon inside button
+                    const itemToRemove = target.closest('.cart-item');
+                    if (itemToRemove) {
+                        itemToRemove.remove();
+                        updateCartTotal();
+                         // No need to update button states for removed item
+                    }
+                }
+            });
+
+            // --- Initial setup on page load ---
+
+            // 1. Calculate and display the initial total
+            updateCartTotal();
+
+            // 2. Set initial button states for all items
+            cartItemsContainer.querySelectorAll('.item-quantity').forEach(updateButtonStates);
+
+        });
+    </script>
+
+</body>
+</html>

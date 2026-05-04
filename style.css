@@ -1,0 +1,357 @@
+/* --- START OF THE NEW E-COMMERCE ADMIN CSS --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  
+  /* Light Theme */
+  --bg-light: #f9fafb;
+  --sidebar-bg-light: #ffffff;
+  --main-bg-light: #f9fafb;
+  --card-bg-light: #ffffff;
+  --text-primary-light: #111827;
+  --text-secondary-light: #6b7280;
+  --border-light: #e5e7eb;
+
+  /* Dark Theme */
+  --bg-dark: #111827;
+  --sidebar-bg-dark: #1f2937;
+  --main-bg-dark: #111827;
+  --card-bg-dark: #1f2937;
+  --text-primary-dark: #f9fafb;
+  --text-secondary-dark: #9ca3af;
+  --border-dark: #374151;
+}
+
+html[data-theme='dark'] {
+  --app-bg: var(--bg-dark);
+  --sidebar-bg: var(--sidebar-bg-dark);
+  --main-bg: var(--main-bg-dark);
+  --card-bg: var(--card-bg-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --border-color: var(--border-dark);
+}
+
+html[data-theme='light'] {
+  --app-bg: var(--bg-light);
+  --sidebar-bg: var(--sidebar-bg-light);
+  --main-bg: var(--main-bg-light);
+  --card-bg: var(--card-bg-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --border-color: var(--border-light);
+}
+
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.admin-grid-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+/* --------------------
+   Sidebar
+   -------------------- */
+.sidebar {
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.sidebar .logo {
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+}
+.sidebar .logo span { color: var(--primary-color); }
+
+.sidebar-nav ul { list-style: none; }
+.sidebar-nav li a {
+  display: flex; align-items: center;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.sidebar-nav li a i {
+  margin-right: 1rem;
+  font-size: 1.2rem;
+  width: 20px;
+}
+.sidebar-nav li a:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.sidebar-nav li a.active {
+  background-color: var(--primary-color);
+  color: #fff;
+  font-weight: 600;
+}
+.sidebar-footer { margin-top: auto; }
+
+/* --------------------
+   Main Content
+   -------------------- */
+.main-content {
+  background-color: var(--main-bg);
+  padding: 2rem 2.5rem;
+  overflow-y: auto;
+}
+
+.main-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem;
+}
+.main-header h1 { font-size: 1.8rem; font-weight: 600; }
+#theme-toggle {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.5rem; color: var(--text-secondary);
+}
+
+/* Stat Cards */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.stat-card .icon {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.stat-card .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.stat-card .title {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Activity Section */
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Changed from 2fr 1fr */
+  gap: 1.5rem;
+}
+.panel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.panel h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Table styles */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.data-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.data-table td { font-size: 0.9rem; }
+
+.status {
+  padding: 0.25rem 0.75rem; border-radius: 999px;
+  font-size: 0.8rem; font-weight: 500; text-align: center;
+  display: inline-block;
+}
+.status-processing { background-color: #FEF3C7; color: #92400E; }
+.status-delivered { background-color: #D1FAE5; color: #065F46; }
+
+html[data-theme='dark'] .status-processing { background-color: #78350F; color: #FBBF24; }
+html[data-theme='dark'] .status-delivered { background-color: #064E3B; color: #6EE7B7; }
+
+.sales-chart img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* --- START OF THE NEW, BEAUTIFUL LOGIN PAGE STYLE --- */
+
+.login-page-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-image-panel {
+  background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+.login-image-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+.image-content {
+  position: relative; /* To be on top of the overlay */
+  z-index: 1;
+}
+.image-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+.image-content p {
+  font-size: 1.1rem;
+  max-width: 400px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+
+.login-form-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: var(--card-bg);
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-box .logo {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+.login-box .logo span { color: var(--primary-color); }
+
+.login-box h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+.login-box .subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.login-box .form-group {
+  margin-bottom: 1.25rem;
+}
+.login-box label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+.login-box input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+.login-box input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.login-box .btn {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+.login-box .btn:hover {
+  background-color: var(--primary-hover);
+}
+
+#login-error-msg {
+  color: #EF4444;
+  background-color: rgba(239, 68, 68, 0.1);
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  display: none; /* Hidden by default */
+  text-align: center;
+}
+
+.login-box .links {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.login-box .links a {
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* Responsive Design for Login Page */
+@media (max-width: 820px) {
+  .login-page-container {
+    grid-template-columns: 1fr;
+  }
+  .login-image-panel {
+    display: none; /* Hide image on smaller screens to focus on form */
+  }
+  .login-form-panel {
+    min-height: 100vh;
+  }
+}
+/* --- END OF THE NEW LOGIN PAGE STYLE --- */

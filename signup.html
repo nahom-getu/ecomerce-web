@@ -1,0 +1,52 @@
+<!-- --- START OF CORRECTED signup.html FORM --- -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css"> <!-- Assuming you have a shared style -->
+</head>
+<body style="margin:0; font-family:'Segoe UI', Tahoma, sans-serif; background:#f5f5f5; height:100vh; display:flex; align-items:center; justify-content:center;">
+
+  <div style="background:#fff; padding:35px 30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); width:100%; max-width:420px;">
+    <h2 style="text-align:center; color:#333; margin-bottom:10px;">Create an Account</h2>
+    <p style="text-align:center; color:#666; font-size:0.95rem; margin-bottom:25px;">Sign up to get started</p>
+
+    <!-- The ACTION and METHOD attributes are crucial -->
+    <form action="backend/register_user.php" method="POST">
+      <label style="margin-bottom:6px; font-weight:600; color:#444;">Full Name</label>
+      <!-- Each input MUST have a 'name' attribute -->
+      <input type="text" name="fullname" placeholder="John Doe" required
+             style="padding:10px; margin-bottom:16px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:100%;"/>
+
+      <label style="margin-bottom:6px; font-weight:600; color:#444;">Email</label>
+      <input type="email" name="email" placeholder="example@email.com" required
+             style="padding:10px; margin-bottom:16px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:100%;"/>
+
+      <label style="margin-bottom:6px; font-weight:600; color:#444;">Phone Number</label>
+      <input type="tel" name="phone" placeholder="0912345678" required
+             style="padding:10px; margin-bottom:16px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:100%;"/>
+
+      <label style="margin-bottom:6px; font-weight:600; color:#444;">Password</label>
+      <input type="password" name="password" placeholder="Create password" required
+             style="padding:10px; margin-bottom:16px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:100%;"/>
+
+      <label style="margin-bottom:6px; font-weight:600; color:#444;">Confirm Password</label>
+      <input type="password" name="confirm" placeholder="Confirm password" required
+             style="padding:10px; margin-bottom:20px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:100%;"/>
+
+      <button type="submit"
+              style="background:#007bff; color:#fff; padding:12px; font-size:1rem; border:none; border-radius:6px; cursor:pointer; width:100%;">
+        Sign Up
+      </button>
+    </form>
+
+    <p style="margin-top:20px; font-size:0.9rem; text-align:center; color:#555;">
+      Already have an account?
+      <a href="login.html" style="color:#007bff; text-decoration:none;">Login</a>
+    </p>
+  </div>
+
+</body>
+</html>
+<!-- --- END OF CORRECTED signup.html --- -->

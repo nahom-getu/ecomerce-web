@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Set Up Ecommerce</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        /* Header */
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        /* Navigation */
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            background-color: #444;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        nav ul li a:hover {
+            background-color: #555;
+            border-radius: 4px;
+        }
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            text-align: center;
+            color: #222;
+        }
+        /* Collections grid */
+        .Men, .Women, .Kids {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        /* Product cards */
+        .men-shoes, .women-shoes, .kids-shoes {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .men-shoes:hover, .women-shoes:hover, .kids-shoes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+        }
+        /* Images inside products */
+        .men-shoes img, .women-shoes img, .kids-shoes img {
+            max-width: 100%;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        /* Product title */
+        h3 {
+            font-size: 1.1rem;
+            color: #444;
+        }
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        footer .footerfirst, footer .footersecond {
+            flex: 1 1 300px;
+        }
+        footer h5 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        footer p, footer a {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+        /* Icons spacing */
+        footer i {
+            margin-right: 8px;
+            color: #bbb;
+        }
+        /* Links in footer list */
+        .footersecond p {
+            margin: 6px 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .footersecond p:hover {
+            color: #ddd;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p>The best place to shop online!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.php">Contact</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <section id="Men" class="Men">
+        <h2>Men Collection</h2>
+        <div class="men-shoes">
+            <a href="./men.html"><img src="./images/men formal main.png" alt="Formal Shoes" /></a>
+            <h3>Formal</h3>
+        </div>
+        <div class="men-shoes">
+            <a href="./men.html"><img src="./images/men sneaker main.png" alt="Sneakers" /></a>
+            <h3>Sneakers</h3>
+        </div>
+        <div class="men-shoes">
+            <a href="./men.html"><img src="./images/men casual main.png" alt="Casual Shoes" /></a>
+            <h3>Casual</h3>
+        </div>
+        <div class="men-shoes">
+            <a href="./men.html"><img src="pho/jeans1.jpg" alt="Jeans" /></a>
+            <h3>Jeans</h3>
+        </div>
+    </section>
+
+    <section id="Women" class="Women">
+        <h2>Women Collection</h2>
+        <div class="women-shoes">
+            <a href="./women.html"><img src="./images/women sandal main.png" alt="Sandals" /></a>
+            <h3>Sandals</h3>
+        </div>
+        <div class="women-shoes">
+            <a href="./women.html"><img src="./images/heel1.jpg" alt="Heels" /></a>
+            <h3>Heels</h3>
+        </div>
+        <div class="women-shoes">
+            <a href="./women.html"><img src="./images/women loafer main.png" alt="Loafers" /></a>
+            <h3>Loafers</h3>
+        </div>
+
+        
+        </div>
+    </section>
+
+    <section id="Kids" class="Kids">
+        <h2>Kids Collection</h2>
+        <div class="kids-shoes">
+            <a href="./kids.html"><img src="./images/kids sneaker main.png" alt="Kids Sneakers" /></a>
+            <h3>Sneakers</h3>
+        </div>
+        <div class="kids-shoes">
+            <a href="kids.html"><img src="./images/kids comfy main.png" alt="Kids Comfy Shoes" /></a>
+            <h3>Comfy</h3>
+        </div>
+        <div class="kids-shoes">
+            <a href="kids.html"><img src="./images/kids slippers main.png" alt="Kids Slippers" /></a>
+            <h3>Slippers</h3>
+        </div>
+        <nav>
+
+        </nav>
+    </section>
+
+    <footer>
+        <div class="footerfirst">
+            <h5>Get in touch</h5>
+            <p><i class="fa-solid fa-location-dot"></i>6th Floor Golagol Tower.</p>
+            <p><i class="fa-regular fa-envelope"></i> <a href="mailto:setupshoes89@gmail.com">setupshoes89@gmail.com</a></p>
+            <p>Office timings from 2:00 AM to 12:30 PM</p>
+            <p>Any Query Contact Marketing Department Ext. 127 & 144</p>
+            <p><i class="fa-solid fa-phone"></i>0913453545</p>
+        </div>
+        <div class="footersecond">
+            <p style="font-weight: bolder;">Explore Collection</p>
+            <a href="home.html"><p>Home</p></a>
+            <a href="Women.html"><p>Women</p></a>
+            <a href="Men.html"><p>Men</p></a>
+            <a href="./Kids.html"><p>Kids</p></a>
+            <a href="./aboutus.html"><p>About Us</p></a>
+        </div>
+    </footer>
+</body>
+</html>
